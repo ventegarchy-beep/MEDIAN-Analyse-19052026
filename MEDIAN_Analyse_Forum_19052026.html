@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Median Technologies (ALMDT) — Analyse Forum | 19 mai 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #04060f;
+    --surface:  #080c18;
+    --surface2: #0d1226;
+    --border:   #131a30;
+    --heading:  #eef0ff;
+    --text:     #b8bde0;
+    --sub:      #7c85b0;
+    --accent:   #14b8a6;
+    --green:    #4ade80;
+    --red:      #f87171;
+    --orange:   #fb923c;
+    --blue:     #60a5fa;
+    --purple:   #c084fc;
+    --muted-text: #8892b8;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Exo 2', sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+    padding: 48px 0 80px;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 24px; }
+  hr.div { border: none; border-top: 1px solid var(--border); margin: 20px 0; }
+
+  /* ── BADGE TICKER ── */
+  .ticker {
+    display: inline-flex; align-items: center;
+    background: rgba(20,184,166,.08);
+    border: 1px solid rgba(20,184,166,.25);
+    border-radius: 99px;
+    padding: 6px 18px;
+    font-size: 10.5px; font-weight: 700;
+    letter-spacing: .08em; text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 28px;
+  }
+
+  /* ── TITRE ── */
+  .company {
+    font-size: clamp(56px, 10vw, 82px);
+    font-weight: 900; color: var(--heading);
+    line-height: 1; letter-spacing: -.02em;
+    margin-bottom: 12px;
+  }
+  .company .first { color: var(--accent); }
+
+  /* ── SOUS-TITRE ── */
+  .asub { font-size: 14px; color: var(--sub); margin-bottom: 20px; }
+  .asub strong { color: var(--heading); }
+
+  /* ── TAGLINE ── */
+  .tagline {
+    font-size: 14px; color: #8892b8; font-style: italic;
+    line-height: 1.65; max-width: 680px; margin-bottom: 24px;
+  }
+
+  /* ── COURS ── */
+  .cours-row { display: flex; align-items: center; flex-wrap: wrap; gap: 14px; margin-bottom: 10px; }
+  .cours-v { font-family: 'JetBrains Mono', monospace; font-size: 42px; font-weight: 700; color: var(--heading); }
+  .badge-up {
+    padding: 5px 12px; border-radius: 7px; font-weight: 700; font-size: 14px;
+    background: rgba(74,222,128,.12); border: 1px solid rgba(74,222,128,.4); color: var(--green);
+  }
+  .cours-meta { font-size: 13px; color: var(--sub); display: flex; align-items: center; flex-wrap: wrap; gap: 6px; }
+  .cours-meta .sep { color: var(--border); }
+
+  /* ── INDICATEURS ── */
+  .ind { font-size: 12.5px; color: var(--muted-text); display: flex; flex-wrap: wrap; gap: 20px; margin-bottom: 7px; align-items: center; }
+  .ind strong { color: var(--text); }
+  .rsi-w { color: #fbbf24; font-weight: 700; }
+  .macd-n { color: var(--red); font-weight: 700; }
+
+  /* ── FIB + CONSENSUS ── */
+  .fibconso { font-size: 13px; color: var(--sub); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; margin-bottom: 28px; }
+  .fibconso .sep { color: var(--border); }
+  .tag-w { background: rgba(251,191,36,.1); border: 1px solid rgba(251,191,36,.3); color: #fbbf24; padding: 1px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+  .tag-a { background: rgba(20,184,166,.1); border: 1px solid rgba(20,184,166,.3); color: var(--accent); padding: 1px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 700; }
+
+  /* ── BIG SITUATION BOX ── */
+  .sitbox {
+    background: rgba(20,184,166,.06);
+    border: 1px solid rgba(20,184,166,.2);
+    border-radius: 14px; padding: 24px 28px; margin-bottom: 36px;
+  }
+  .sit-val { font-family: 'JetBrains Mono', monospace; font-size: 52px; font-weight: 900; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+  .sit-sub { font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-text); margin-bottom: 12px; }
+  .sit-txt { font-size: 13.5px; color: #8892b8; line-height: 1.65; }
+  .sit-txt strong { color: var(--accent); }
+
+  /* ── SECTIONS ── */
+  .section { padding: 32px 0 0; }
+  .stitle {
+    font-size: 12px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase;
+    color: var(--accent); display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+  }
+  .stitle::after { content: ''; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(20,184,166,.3), transparent); }
+
+  /* ── ALERTES ── */
+  .alerts { display: flex; flex-direction: column; gap: 10px; }
+  .alert { border-radius: 10px; padding: 12px 16px; font-size: 13.5px; border-left: 3px solid transparent; line-height: 1.5; }
+  .alert strong { font-weight: 700; }
+  .ag { background: rgba(74,222,128,.07);  border-left-color: var(--green);  color: #a7f3c0; }
+  .aw { background: rgba(251,191,36,.07);  border-left-color: #fbbf24;       color: #fde68a; }
+  .ab { background: rgba(96,165,250,.07);  border-left-color: var(--blue);   color: #93c5fd; }
+  .ao { background: rgba(20,184,166,.07);  border-left-color: var(--orange); color: #fdba74; }
+
+  /* ── KPI GRID ── */
+  .kg { display: grid; grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); gap: 12px; }
+  .kpi { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+  .kpi.ac { border-color: rgba(20,184,166,.35); background: rgba(20,184,166,.05); }
+  .kl { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted-text); margin-bottom: 6px; }
+  .kv { font-family: 'JetBrains Mono', monospace; font-size: 20px; font-weight: 700; color: var(--heading); }
+  .kpi.ac .kv { color: var(--accent); }
+  .kd { font-size: 12px; font-weight: 600; margin-top: 2px; }
+  .up { color: var(--green); } .nu { color: var(--sub); }
+  .ks { font-size: 11px; color: var(--muted-text); margin-top: 2px; }
+
+  /* ── CARD ── */
+  .card { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 20px 22px; margin-bottom: 14px; }
+  .card h3 { font-size: 14px; font-weight: 700; color: var(--heading); margin-bottom: 10px; }
+  .card p { font-size: 13.5px; color: #8892b8; line-height: 1.65; margin-bottom: 8px; }
+  .card p:last-child { margin-bottom: 0; }
+  .card p strong { color: var(--text); }
+
+  /* ── TABLE ── */
+  .dt { width: 100%; border-collapse: collapse; }
+  .dt thead tr { background: var(--surface2); }
+  .dt th { padding: 9px 12px; text-align: left; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted-text); }
+  .dt td { padding: 9px 12px; font-size: 13px; color: #8892b8; border-bottom: 1px solid var(--border); vertical-align: top; }
+  .dt td strong { color: var(--text); font-weight: 600; }
+  .dt tbody tr:last-child td { border-bottom: none; }
+  .dt tbody tr:hover td { background: rgba(255,255,255,.015); }
+  .tacc { color: var(--accent); font-weight: 700; font-family: 'JetBrains Mono', monospace; }
+  .tgrn { color: var(--green); font-weight: 600; }
+  .twrn { color: #fbbf24; font-weight: 600; }
+  .tred { color: var(--red); font-weight: 600; }
+
+  /* ── TIMELINE ── */
+  .tl { position: relative; padding-left: 24px; }
+  .tl::before { content: ''; position: absolute; left: 4px; top: 8px; bottom: 8px; width: 1px; background: linear-gradient(180deg, var(--accent), transparent); }
+  .tli { position: relative; margin-bottom: 22px; }
+  .tli::before { content: ''; position: absolute; left: -24px; top: 5px; width: 10px; height: 10px; border-radius: 50%; background: var(--border); border: 2px solid var(--bg); }
+  .tli.done::before { background: var(--green); }
+  .tli.key::before  { background: var(--accent); box-shadow: 0 0 6px rgba(20,184,166,.5); }
+  .tli.now::before  { background: var(--red);    box-shadow: 0 0 8px rgba(248,113,113,.5); }
+  .tli.next::before { background: #fbbf24; }
+  .tli.fut::before  { background: var(--muted-text); }
+  .tld { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 3px; }
+  .tld.done { color: var(--green); } .tld.key { color: var(--accent); }
+  .tld.now  { color: var(--red);   } .tld.next { color: #fbbf24; }
+  .tld.fut  { color: var(--muted-text); }
+  .tldesc { font-size: 13.5px; color: #8892b8; line-height: 1.55; }
+  .tldesc strong { color: var(--text); }
+
+  /* ── FIBONACCI ── */
+  .fibwrap { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 22px 18px; }
+  .fibhdr { display: flex; justify-content: space-between; font-size: 10.5px; font-weight: 700; letter-spacing: .07em; text-transform: uppercase; color: var(--muted-text); margin-bottom: 14px; }
+  .frow { display: grid; grid-template-columns: 110px 1fr 110px; align-items: center; gap: 12px; padding: 8px 0; border-bottom: 1px solid rgba(19,26,48,.5); }
+  .frow:last-child { border-bottom: none; }
+  .frow.fc { background: rgba(20,184,166,.06); border-radius: 8px; padding: 10px 12px; margin: 2px -12px; border: 1px solid rgba(20,184,166,.25); }
+  .frow.fs1 { background: rgba(74,222,128,.04); border-radius: 6px; padding: 8px 12px; margin: 1px -12px; border: 1px solid rgba(74,222,128,.15); }
+  .frow.fs2 { background: rgba(251,191,36,.04); border-radius: 6px; padding: 8px 12px; margin: 1px -12px; border: 1px solid rgba(251,191,36,.15); }
+  .frow.fath { background: rgba(192,132,252,.04); border-radius: 6px; padding: 8px 12px; margin: 1px -12px; border: 1px solid rgba(192,132,252,.15); }
+  .flvl { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; color: #8892b8; font-weight: 600; }
+  .frow.fc .flvl { color: var(--accent); } .frow.fs1 .flvl { color: var(--green); }
+  .frow.fs2 .flvl { color: #fbbf24; } .frow.fath .flvl { color: var(--purple); }
+  .fbw { background: rgba(255,255,255,.04); border-radius: 4px; height: 7px; }
+  .fb  { height: 7px; border-radius: 4px; background: rgba(20,184,166,.2); }
+  .frow.fc .fb  { background: var(--accent); } .frow.fs1 .fb { background: var(--green); }
+  .frow.fs2 .fb { background: #fbbf24; } .frow.fath .fb { background: rgba(192,132,252,.4); }
+  .fprice { font-family: 'JetBrains Mono', monospace; font-size: 13.5px; font-weight: 700; color: var(--text); text-align: right; }
+  .frow.fc .fprice { color: var(--accent); font-size: 15px; } .frow.fs1 .fprice { color: var(--green); }
+  .frow.fs2 .fprice { color: #fbbf24; } .frow.fath .fprice { color: var(--purple); }
+  .fibnote { margin-top: 14px; font-size: 12px; color: #8892b8; line-height: 1.65; border-top: 1px solid var(--border); padding-top: 12px; }
+  .fibnote strong { color: var(--text); }
+
+  /* ── CONSENSUS ── */
+  .agrid { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  @media (max-width:540px) { .agrid { grid-template-columns: 1fr; } }
+  .acard { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 16px 18px; }
+  .aname { font-size: 13px; font-weight: 700; color: var(--heading); margin-bottom: 4px; }
+  .areco { font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 8px; }
+  .areco.buy { color: var(--green); } .areco.out { color: var(--blue); }
+  .aobj { font-family: 'JetBrains Mono', monospace; font-size: 22px; font-weight: 700; color: var(--accent); margin-bottom: 2px; }
+  .adate { font-size: 11px; color: var(--muted-text); }
+  .anote { font-size: 12px; color: #8892b8; margin-top: 8px; line-height: 1.5; }
+  .anote strong { color: var(--text); }
+  .cbox { background: rgba(20,184,166,.06); border: 1px solid rgba(20,184,166,.25); border-radius: 12px; padding: 18px 20px; margin-top: 14px; }
+  .crow { display: flex; flex-wrap: wrap; gap: 18px; margin-bottom: 12px; }
+  .ci .cl { font-size: 10.5px; color: var(--muted-text); margin-bottom: 3px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+  .ci .cv { font-family: 'JetBrains Mono', monospace; font-size: 18px; font-weight: 700; }
+  .cv.hi { color: var(--green); } .cv.md { color: var(--accent); } .cv.lo { color: #fbbf24; } .cv.rc { color: var(--accent); font-size: 14px; }
+  .cnote { font-size: 12px; color: #8892b8; border-top: 1px solid var(--border); padding-top: 10px; line-height: 1.6; }
+  .cnote strong { color: var(--text); }
+
+  /* ── PROJETS STRUCTURANTS ── */
+  .vc { background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 18px 20px; margin-bottom: 14px; }
+  .vchdr { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+  .vtag { font-size: 10px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; padding: 3px 8px; border-radius: 6px; }
+  .vtag.ca { background: rgba(192,132,252,.12); color: var(--purple); }
+  .vtag.fr { background: rgba(96,165,250,.12);  color: var(--blue); }
+  .vtag.in { background: rgba(20,184,166,.12);  color: var(--accent); }
+  .vcname { font-size: 14px; font-weight: 700; color: var(--heading); }
+  .vcbody { font-size: 13px; color: #8892b8; line-height: 1.65; }
+  .vcbody strong { color: var(--text); }
+  .vcm { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+  .vm { background: var(--surface2); border-radius: 8px; padding: 7px 12px; }
+  .vml { font-size: 10px; color: var(--muted-text); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+  .vmv { font-family: 'JetBrains Mono', monospace; font-size: 13px; font-weight: 700; color: var(--text); }
+
+  /* ── AVIS PERSO ── */
+  .pc { background: linear-gradient(135deg, rgba(20,184,166,.05), rgba(13,18,38,0)); border: 1px solid rgba(20,184,166,.25); border-radius: 14px; padding: 22px 24px; }
+  .pcscore { font-family: 'JetBrains Mono', monospace; font-size: 42px; font-weight: 700; color: var(--accent); line-height: 1; margin-bottom: 4px; }
+  .pclabel { font-size: 11px; color: var(--muted-text); font-weight: 700; letter-spacing: .07em; text-transform: uppercase; margin-bottom: 16px; }
+  .pccols { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  @media (max-width:540px) { .pccols { grid-template-columns: 1fr; } }
+  .pc ul { list-style: none; }
+  .pc ul li { font-size: 13px; color: #8892b8; padding: 5px 0; border-bottom: 1px solid var(--border); display: flex; align-items: flex-start; gap: 8px; line-height: 1.5; }
+  .pc ul li:last-child { border-bottom: none; }
+  .pc ul li::before { font-size: 11px; flex-shrink: 0; margin-top: 2px; }
+  .pc ul.pros li::before { content: '✦'; color: var(--green); }
+  .pc ul.cons li::before { content: '▲'; color: var(--red); font-size: 9px; }
+  .pcsub { font-size: 11px; color: var(--muted-text); font-weight: 700; text-transform: uppercase; letter-spacing: .06em; margin-bottom: 8px; }
+
+  /* ── CONCLUSION ── */
+  .conclu { background: var(--surface); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; margin-top: 14px; }
+  .conclu h3 { font-size: 15px; font-weight: 700; color: var(--heading); margin-bottom: 12px; }
+  .conclu p { font-size: 13.5px; color: #8892b8; line-height: 1.65; margin-bottom: 10px; }
+  .conclu p:last-child { margin-bottom: 0; }
+  .conclu p strong { color: var(--text); }
+  .hlo { background: rgba(20,184,166,.15); color: var(--accent); padding: 0 5px; border-radius: 4px; font-weight: 600; }
+  .levels { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 14px; }
+  .lp { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 8px 14px; }
+  .lpl { color: var(--muted-text); font-size: 10px; text-transform: uppercase; font-weight: 700; letter-spacing: .06em; margin-bottom: 3px; }
+  .lpv { font-family: 'JetBrains Mono', monospace; font-weight: 700; font-size: 14px; }
+  .lp.res .lpv { color: var(--red); } .lp.sup .lpv { color: var(--green); }
+  .lp.cat .lpv { color: #fbbf24; font-size: 12px; } .lp.cur .lpv { color: var(--accent); }
+
+  /* ── QUOTE ── */
+  .quote { background: rgba(96,165,250,.05); border: 1px solid rgba(96,165,250,.2); border-left: 3px solid var(--blue); border-radius: 8px; padding: 14px 18px; margin: 14px 0; }
+  .quote p { font-size: 14px; color: #93c5fd; font-style: italic; line-height: 1.6; }
+  .qsrc { font-size: 11px; color: var(--muted-text); margin-top: 6px; }
+
+  /* ── FOOTER ── */
+  footer { border-top: 1px solid var(--border); margin-top: 56px; padding-top: 24px; }
+  footer p { font-size: 11px; color: #546080; line-height: 1.7; }
+
+  @media (max-width:600px) {
+    .kg { grid-template-columns: repeat(2,1fr); }
+    .frow { grid-template-columns: 90px 1fr 86px; }
+    .cours-v { font-size: 34px; }
+    .company { font-size: 52px; }
+  }
+</style>
+</head>
+
+<body>
+<div class="wrap">
+
+  <div class="ticker">
+    🏥 IA MÉDICALE · CANCER DU POUMON · eyonis® LCS · FDA 510k ✅ · CE MARKING IMMINENT · iCRO CARNET 79,8 M€ · RSI 64,73 · MACD ≈ ZÉRO · 5 ANAL. OBJ. 10,17 €
+  </div>
+
+  <h1 class="company"><span class="first">M</span>edian Technologies</h1>
+  <p class="asub">Analyse CT / MT / LT — <strong>19/05/2026 · 17h56 · PRT Hebdomadaire (1S) Fermé</strong> · RSI 64,73 · MACD −0,03 (≈ zéro)</p>
+  <hr class="div">
+  <p class="tagline">Pionnière des logiciels dispositifs médicaux IA pour le diagnostic précoce des cancers. Deux activités : iCRO (imagerie centralisée pour essais cliniques oncologie, CA stable récurrent) + eyonis® (SaaS IA, dépistage cancer poumon — modèle en émergence). FDA 510(k) en poche depuis le 9 février 2026. CE marking imminent (attendu "prochainement" au T2 2026). Sophia Antipolis · Euronext Growth · ISIN FR0011049824 · PEA-PME · Fredrik Brag CEO.</p>
+
+  <div class="cours-row">
+    <span class="cours-v">5,500 €</span>
+    <span class="badge-up">▲ +5,97 %</span>
+    <div class="cours-meta">
+      <span>ALMDT</span><span class="sep">·</span>
+      <span>Euronext Growth</span><span class="sep">·</span>
+      <span>PEA · PEA-PME</span><span class="sep">·</span>
+      <span>Cap ~210 M€</span>
+    </div>
+  </div>
+  <div class="ind">
+    <span>📅 <strong>19 mai 2026 — 17h56 · PRT 1S Fermé (17:34:59)</strong></span>
+    <span>📊 RSI(14) : <strong style="color:var(--accent);">64,73</strong> · MACD Zéro Lag : <strong style="color:var(--green);">−0,03141</strong> (≈ passage à zéro)</span>
+    <span>🏛 ISIN <strong>FR0011049824</strong> · Fredrik Brag CEO</span>
+  </div>
+  <div class="ind" style="margin-bottom:6px;">
+    <span>📈 Fib 61,8% : <strong>5,256 €</strong> — cours <strong>AU-DESSUS</strong> (+4,7%)</span>
+    <span>💰 Tréso Q1 2026 : <strong>14,0 M€</strong> + BSA <strong>44 M€</strong> potentiels</span>
+    <span>🏢 <strong>38,2 M</strong> actions · carnet iCRO : <strong>79,8 M€</strong> record</span>
+  </div>
+  <div class="ind" style="margin-bottom:12px; font-size:11.5px; color:#546080;">
+    <span>📊 <em>Source PRT hebdo :</em> RSI(14) <strong style="color:var(--accent);">64,73907</strong> · MACD Zéro Lag <strong style="color:var(--green);">−0,03141</strong> · Vol. 1,131k</span>
+  </div>
+  <div class="fibconso">
+    <span class="tag-g">✅ Cours au-dessus Fib 61,8% (5,256 €)</span>
+    <span class="sep">·</span>
+    <span class="tag-w">⚡ CE marking IMMINENT (T2 2026) + article Investir</span>
+    <span class="sep">·</span>
+    <span class="tag-a">5 anal. · obj. 10,17 € · +85% · consensus 13,20 € (TP ICAP, Stifel, Portzamparc)</span>
+  </div>
+
+  <div class="sitbox">
+    <div class="sit-val">CE marking</div>
+    <div class="sit-sub">Imminent — attendu "prochainement" (22 avr. 2026) — catalyseur européen majeur après la FDA</div>
+    <p class="sit-txt">
+      Median Technologies est à un carrefour : l'autorisation FDA 510(k) est obtenue depuis le <strong>9 février 2026</strong>, le déploiement commercial USA est en marche, et le <strong>marquage CE</strong> pour les marchés européens (20 millions de patients éligibles) est attendu "<strong>prochainement</strong>" selon le CEO au 22 avril — ce qui place le catalyseur dans les prochains jours ou semaines. L'article <strong>Investir</strong> de ce week-end a visiblement remis le titre en lumière (+5,97% ce jour). Côté fondamentaux : carnet iCRO record <strong>79,8 M€</strong>, perte opérationnelle en baisse de <strong>28%</strong> en 2025, eyonis® LCS à <strong>93,3% de sensibilité</strong> validée. Le MACD est au passage du zéro — signal technique haussier en cours de formation.
+    </p>
+  </div>
+
+  <!-- ALERTES -->
+  <div class="section">
+    <div class="section-title">Situation &amp; points d'attention</div>
+    <div class="alerts">
+      <div class="alert ag"><strong>🟢 CE marking imminent — catalyseur européen :</strong> Le communiqué FY2025 + Q1 2026 du 22 avril 2026 indique que "la décision de marquage CE est attendue prochainement". Après la FDA (9 fév. 2026), le marquage CE classe IIb ouvrirait <strong>20 millions de patients européens éligibles</strong> au dépistage du cancer du poumon (population croissante avec les nouveaux programmes nationaux). Allemagne ouverte en avril 2026. France et autres à suivre.</div>
+      <div class="alert ag"><strong>🟢 FDA 510(k) obtenue — lancement USA en cours (9 fév. 2026) :</strong> eyonis® LCS est le <strong>premier logiciel dispositif médical IA de détection et diagnostic pour le dépistage du cancer du poumon</strong> autorisé par la FDA. Performance clinique : sensibilité <strong>93,3%</strong>, spécificité <strong>92,4%</strong>, VPN <strong>99,9%</strong>. 14,5 millions de patients éligibles aux USA. Oran Muduroglu nommé Président de Median eyonis Inc. (filiale US) pour piloter le déploiement. Distribution agreements en cours de signature.</div>
+      <div class="alert ag"><strong>🟢 iCRO — carnet de commandes record 79,8 M€ (31/03/2026) :</strong> Le backlog iCRO (imagerie centralisée pour essais cliniques oncologie) atteint un <strong>record historique de 79,8 M€</strong> au 31 mars 2026 (vs 76,6 M€ au 31/12/2025). Ce moteur de cash garantit une visibilité revenue sur 3-4 ans et finance le développement eyonis®. Clients : grands groupes pharmaceutiques mondiaux. CA 2025 iCRO = 23,4 M€ (+2,2%).</div>
+      <div class="alert ab"><strong>🔵 Article Investir (week-end 17-18 mai) + Stifel Healthcare Conference (mars 2026) :</strong> Le forum Boursorama identifie l'article Investir du week-end comme catalyseur de la hausse ce matin. La valeur a été présentée à la <strong>46ème conférence Health Care de TD Cowen</strong> (mars 2026) et au Congrès Européen de Radiologie ECR 2026 (Vienne, mars 2026). La médiatisation s'accélère en parallèle du déploiement commercial.</div>
+      <div class="alert ab"><strong>🔵 BSA 44 M€ — sécurité financière sans dilution immédiate :</strong> Des bons de souscription émis en 2025 peuvent générer jusqu'à <strong>44 M€ supplémentaires</strong> si exercés (au prix de 3,58 €). Avec la tréso à 14 M€ et la visibilité fin 2026, ces BSA constituent un filet de sécurité financière. Cependant, si exercés massivement, dilution de ~12 M actions supplémentaires.</div>
+      <div class="alert aw"><strong>⚠️ Trésorerie 14 M€ — visibilité fin 2026 seulement (sans BSA) :</strong> La tréso de 14 M€ au 31/03/2026 assure la visibilité jusqu'à fin 2026. Sans exercice de BSA ou financement complémentaire, la société devra lever des fonds au S2 2026. Le CE marking et les premiers revenus eyonis® sont cruciaux pour prolonger cette visibilité.</div>
+    </div>
+  </div>
+
+  <!-- KPI GRID -->
+  <div class="section">
+    <div class="section-title">Indicateurs clés</div>
+    <div class="kg">
+      <div class="kpi accent"><div class="kl">Cours PRT hebdo</div><div class="kv">5,500 €</div><div class="kd up">+5,97% (clôture)</div><div class="ks">Fib 61,8% : 5,256 € (au-dessus)</div></div>
+      <div class="kpi"><div class="kl">RSI(14) hebdo</div><div class="kv">64,73</div><div class="kd nu">Zone haute · pas suracheté</div><div class="ks">MACD Zéro Lag : −0,03 ≈ 0</div></div>
+      <div class="kpi"><div class="kl">CA iCRO 2025</div><div class="kv">23,4 M€</div><div class="kd up">+2,2% vs 2024</div><div class="ks">100% du CA actuel</div></div>
+      <div class="kpi"><div class="kl">Carnet commandes iCRO</div><div class="kv">79,8 M€</div><div class="kd up">Record historique Q1 2026</div><div class="ks">Visibilité 3-4 ans</div></div>
+      <div class="kpi"><div class="kl">FDA 510(k) eyonis® LCS</div><div class="kv">✅ 9 fév.</div><div class="kd up">Obtenu · déploiement USA</div><div class="ks">1er IA-SaMD dépist. poumon FDA</div></div>
+      <div class="kpi"><div class="kl">CE marking (Europe)</div><div class="kv">Imminent</div><div class="kd up">Attendu "prochainement"</div><div class="ks">Q2 2026 · 20M patients UE</div></div>
+      <div class="kpi"><div class="kl">Obj. consensus (5 anal.)</div><div class="kv">10,17 €</div><div class="kd up">+85% potentiel</div><div class="ks">TP ICAP · Stifel · Portzamparc</div></div>
+      <div class="kpi"><div class="kl">Perte opérat. 2025</div><div class="kv">−28%</div><div class="kd up">vs 2024 — en amélioration</div><div class="ks">Rentabilité visée 2027</div></div>
+      <div class="kpi"><div class="kl">Trésorerie Q1 2026</div><div class="kv">14,0 M€</div><div class="kd nu">Visibilité fin 2026</div><div class="ks">BSA potentiel +44 M€</div></div>
+      <div class="kpi"><div class="kl">eyonis® LCS sensibilité</div><div class="kv">93,3%</div><div class="kd up">Spécif. 92,4% · VPN 99,9%</div><div class="ks">Best-in-class clinique</div></div>
+      <div class="kpi"><div class="kl">Marché USA éligible</div><div class="kv">14,5 M</div><div class="kd up">patients éligibles LDCT</div><div class="ks">Stifel : 41K scans → 10 M€ 2026</div></div>
+      <div class="kpi"><div class="kl">Beta</div><div class="kv">1,73</div><div class="kd nu">73% + volatil que CAC 40</div><div class="ks">Valeur event-driven</div></div>
+    </div>
+  </div>
+
+  <!-- PRÉSENTATION -->
+  <div class="section">
+    <div class="section-title">Median Technologies — Le modèle hybride iCRO + eyonis®</div>
+    <div class="card">
+      <h3>Deux moteurs complémentaires</h3>
+      <p><strong>iCRO (Imaging Core Research Organization)</strong> : Services d'imagerie centralisée et d'analyse par IA pour les essais cliniques oncologiques sponsorisés par l'industrie pharmaceutique. CA stable ~23 M€, carnet record 79,8 M€, clients pharma mondiaux. C'est le moteur de cash actuel — il finance le développement eyonis® et représente 100% du CA 2025. Ses marges sont correctes mais limitées (modèle services).</p>
+      <p><strong>eyonis® (Software as a Medical Device)</strong> : Suite IA pour le diagnostic précoce des cancers par imagerie. eyonis® LCS = premier logiciel au monde ayant reçu la clearance FDA pour le dépistage IA du cancer du poumon. Modèle SaaS à hautes marges : une fois déployé, le coût marginal est quasi nul. C'est le <strong>moteur de valeur long terme</strong> — il transforme le profil de la société de "services" à "éditeur de logiciels médicaux". La transition s'opère en 2026-2027.</p>
+    </div>
+    <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--border);">
+      <table class="dt">
+        <thead><tr><th>Produit</th><th>Indication</th><th>Statut réglementaire</th><th>Potentiel commercial</th></tr></thead>
+        <tbody>
+          <tr><td><strong>eyonis® LCS</strong></td><td>Dépistage cancer poumon (LDCT CADe/CADx)</td><td class="tgrn">FDA 510(k) ✅ 9/02/2026 · CE marking IMMINENT</td><td class="tacc">USA 14,5M patients · UE 20M patients · Stifel : 63,7 M€ CA en 2030</td></tr>
+          <tr><td><strong>eyonis® IPN</strong></td><td>Nodules pulmonaires découverts fortuitement</td><td class="twrn">En développement clinique</td><td class="twrn">Extension de la plateforme LCS</td></tr>
+          <tr><td><strong>eyonis® HCC</strong></td><td>Cancer du foie (hépatocarcinome)</td><td class="twrn">En développement clinique</td><td class="tgrn">Preuves de concept CHC confirmées (Stifel)</td></tr>
+          <tr><td><strong>iCRO</strong></td><td>Imagerie centralisée essais oncologie pharma</td><td class="tgrn">Commercial — stable</td><td class="tgrn">CA ~23 M€/an · carnet 79,8 M€ · récurrent</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- CHRONOLOGIE -->
+  <div class="section">
+    <div class="section-title">Chronologie des événements clés</div>
+    <div class="tl">
+      <div class="tli done"><div class="tld done">Déc. 2025 — 1er accord distribution USA + Europe eyonis® LCS</div><div class="tldesc">Signature du premier accord de distribution aux États-Unis ET en Europe pour eyonis® LCS. CA 2025 iCRO = <strong>23,4 M€</strong>. Tréso 31/12/2025 = <strong>18,2 M€</strong>. Carnet iCRO = <strong>76,6 M€</strong> (record à l'époque).</div></div>
+      <div class="tli key"><div class="tld key">9 Fév. 2026 — FDA 510(k) clearance pour eyonis® LCS</div><div class="tldesc"><strong>Premier logiciel dispositif médical IA de détection et diagnostic pour le dépistage du cancer du poumon autorisé par la FDA.</strong> Sensibilité 93,3%, spécificité 92,4%, VPN 99,9%. Stifel confirme Achat, cible <strong>6 €</strong>. La valeur monte de >10% ce jour. Lancement commercial USA immédiatement.</div></div>
+      <div class="tli done"><div class="tld done">18 Mars 2026 — Certification ISO 13485:2016</div><div class="tldesc">Obtention de la certification ISO 13485:2016 pour le Système de Management de la Qualité applicable aux dispositifs médicaux eyonis®. Étape clé pour le déploiement international et le marquage CE.</div></div>
+      <div class="tli done"><div class="tld done">Mars 2026 — ECR Vienne + TD Cowen Healthcare Conference</div><div class="tldesc">Présentation d'eyonis® LCS au <strong>Congrès Européen de Radiologie</strong> (Vienne) — communauté radiologique européenne. Participation à la <strong>46ème conférence Health Care TD Cowen</strong>. Visibilité institutionnelle en forte hausse.</div></div>
+      <div class="tli done"><div class="tld done">Avr. 2026 — Ouverture marché allemand · nomination Oran Muduroglu</div><div class="tldesc">Début du déploiement en <strong>Allemagne</strong> (premier marché européen, programme de dépistage existant). Nomination d'<strong>Oran Muduroglu</strong> comme Président de Median eyonis Inc. (USA) — 30 ans d'expérience en imagerie clinique américaine.</div></div>
+      <div class="tli done"><div class="tld done">22 Avr. 2026 — FY2025 + Q1 2026 : carnet iCRO 79,8 M€ record</div><div class="tldesc">CA 2025 = 23,4 M€ · Perte opérat. −28% · carnet iCRO Q1 = <strong>79,8 M€ record</strong> · Tréso = <strong>14,0 M€</strong>. Marquage CE "<strong>attendu prochainement</strong>" · BSA 44 M€ potentiels.</div></div>
+      <div class="tli now"><div class="tld now">19 Mai 2026 — Cours actuel + article Investir</div><div class="tldesc">Cours <strong>5,500 €</strong> (+5,97%, clôture). Catalyst probable : <strong>article Investir</strong> (week-end 17-18 mai) remettant la valeur en lumière. RSI 64,73 (zone haute). MACD quasi zéro (passage positif imminent). CE marking attendu d'un jour à l'autre.</div></div>
+      <div class="tli next"><div class="tld next">T2 2026 — CE marking eyonis® LCS (IMMINENT)</div><div class="tldesc">Le catalyseur le plus attendu en Europe. Accès à <strong>20 millions de patients éligibles</strong> en Europe. Lancement simultané France, Allemagne, UK et pays avec programmes de dépistage existants. Probablement fin mai ou juin 2026.</div></div>
+      <div class="tli next"><div class="tld next">2026 — Accélération déploiement USA · premiers revenus eyonis®</div><div class="tldesc">Stifel prévoit 41 000 dépistages = <strong>10 M€ de CA eyonis®</strong> en 2026. Objectif : transformer la société de 100% services à modèle hybride avec >30% SaaS d'ici fin 2026.</div></div>
+      <div class="tli fut"><div class="tld fut">2027 — Rentabilité nette + expansion eyonis® (IPN, HCC)</div><div class="tldesc">Consensus : <strong>franchise du seuil de rentabilité en 2027</strong>. Carnet iCRO + revenus eyonis® cumulés → cash-flow opérationnel positif. Stifel projette 250 000 dépistages = 63,7 M€ CA eyonis® en 2030.</div></div>
+    </div>
+  </div>
+
+  <!-- FIBONACCI -->
+  <div class="section">
+    <div class="section-title">Analyse technique — Fibonacci PRT Hebdomadaire (1S)</div>
+    <div class="fibwrap">
+      <div class="fibhdr"><span>Niveau / Zone</span><span>Pondération relative</span><span>Prix (€)</span></div>
+      <div style="font-size:10.5px;color:#8892b8;font-weight:700;text-transform:uppercase;letter-spacing:.06em;padding:6px 0 4px;border-bottom:1px solid var(--border);margin-bottom:4px;">Fibonacci — 1,193 € (0%) → ~7,77 € (100%)</div>
+      <div class="frow fath"><div class="flvl">100 % — ATH estimé</div><div class="fbar-w"><div class="fbar" style="width:100%;"></div></div><div class="fprice">~7,77 €</div></div>
+      <div class="frow fc"><div class="flvl">▶ COURS 19/05</div><div class="fbar-w"><div class="fbar" style="width:70%;"></div></div><div class="fprice">5,500 €</div></div>
+      <div class="frow fs2"><div class="flvl">61,8 % — Golden (franchi)</div><div class="fbar-w"><div class="fbar" style="width:62%;"></div></div><div class="fprice">5,256 €</div></div>
+      <div class="frow"><div class="flvl">50,0 %</div><div class="fbar-w"><div class="fbar" style="width:50%;"></div></div><div class="fprice">4,480 €</div></div>
+      <div class="frow"><div class="flvl">38,2 %</div><div class="fbar-w"><div class="fbar" style="width:38%;"></div></div><div class="fprice">3,705 €</div></div>
+      <div class="frow fs1"><div class="flvl">23,6 % — Support clé</div><div class="fbar-w"><div class="fbar" style="width:24%;"></div></div><div class="fprice">2,745 €</div></div>
+      <div class="frow"><div class="flvl">0 % — Base</div><div class="fbar-w"><div class="fbar" style="width:4%;"></div></div><div class="fprice">1,193 €</div></div>
+      <div class="fibnote"><strong>Lecture PRT hebdomadaire :</strong> Le cours à 5,500 € est <strong>au-dessus du golden ratio 61,8% (5,256 €)</strong> depuis peu — signal haussier de fond. La prochaine résistance Fib est autour de <strong>7,77 €</strong> (100%, ATH de swing). MACD à −0,03 = <strong>passage en territoire positif imminent</strong> — à confirmer la semaine prochaine sur le timeframe hebdo. RSI 64,73 = zone haute sans excès, de la marge. Golden Cross SMA50/SMA200 visible sur le chart (SMA50 ~4,76 > SMA200 ~3,69). Stifel note une "bataille acharnée autour de la résistance des 5,12 €" — le cours l'a franchie ce jour.</div>
+    </div>
+  </div>
+
+  <!-- CONSENSUS -->
+  <div class="section">
+    <div class="section-title">Consensus des analystes</div>
+    <div class="agrid">
+      <div class="acard">
+        <div class="aname">Stifel</div>
+        <div class="areco buy">● Achat — Confirmé 9 fév. 2026</div>
+        <div class="aobj">6,00 €</div>
+        <div class="adate">Cible court terme · post-FDA clearance</div>
+        <div class="anote">2026 : 41 000 dépistages = <strong>10 M€ CA</strong> eyonis® · 2030 : 250 000 = <strong>63,7 M€</strong>. Au-delà du poumon : preuves de concept CHC (hépatocarcinome) = "stratégie solide d'extension de plateforme". CE marking Q2 2026 = prochain catalyseur.</div>
+      </div>
+      <div class="acard">
+        <div class="aname">Consensus (TP ICAP, Stifel, Portzamparc)</div>
+        <div class="areco buy">● Achat Fort (4/4)</div>
+        <div class="aobj">10–13 €</div>
+        <div class="adate">Obj. moyen ~10,17 € · long terme ~13,20 €</div>
+        <div class="anote">4 analystes couvrent la valeur (Investing.com). <strong>4/4 Achat, 0 Vendre</strong>. Consensus Boursorama 5 analystes : obj. <strong>10,17 €</strong> (+85%). Scénario optimiste : <strong>17 €</strong> en cas de succès commercial fulgurant USA. Rentabilité 2027 = déclencheur d'une réévaluation multiple.</div>
+      </div>
+    </div>
+    <div class="cbox">
+      <div class="crow">
+        <div class="ci"><div class="cl">Consensus</div><div class="cv rc">ACHAT FORT</div></div>
+        <div class="ci"><div class="cl">Nb analystes</div><div class="cv hi">4–5</div></div>
+        <div class="ci"><div class="cl">Obj. CT (Boursorama)</div><div class="cv md">10,17 €</div></div>
+        <div class="ci"><div class="cl">Obj. LT consensus</div><div class="cv hi">~13,20 €</div></div>
+        <div class="ci"><div class="cl">Potentiel</div><div class="cv hi">+85% à +140%</div></div>
+      </div>
+      <div class="cnote"><strong>Dynamique :</strong> Les objectifs actuels (6–13 €) pourraient être révisés à la hausse après le CE marking et les premiers revenus eyonis® USA. La transition vers un modèle SaaS récurrent modifie fondamentalement le multiple de valorisation applicable — passage d'un EV/CA de services (~1-2×) à un EV/CA SaaS (~5-8×).</div>
+    </div>
+  </div>
+
+  <!-- RISQUES -->
+  <div class="section">
+    <div class="section-title">Risques à surveiller</div>
+    <div style="overflow-x:auto;border-radius:12px;border:1px solid var(--border);">
+      <table class="dt">
+        <thead><tr><th>Risque</th><th>Nature</th><th>Niveau</th><th>Commentaire</th></tr></thead>
+        <tbody>
+          <tr><td><strong>Trésorerie 14 M€ — fin 2026 seulement</strong></td><td>Financier</td><td class="tred">Élevé</td><td>Sans BSA ou financement complémentaire, la visibilité se limite à fin 2026. Dilution potentielle via BSA (3,58 €) ou nouvelle AK.</td></tr>
+          <tr><td><strong>Adoption lente eyonis® USA/Europe</strong></td><td>Commercial</td><td class="twrn">Élevé</td><td>Inertie des systèmes de santé. Un SaMD validé ne se déploie pas en quelques semaines. Projections Stifel (41 000 dépistages 2026) = optimistes si adoption lente.</td></tr>
+          <tr><td><strong>BSA dilutifs (prix 3,58 €)</strong></td><td>Dilution</td><td class="twrn">Modéré</td><td>Si le cours tombe sous 3,58 €, les BSA ne seraient plus exercés. Si le cours reste au-dessus, exercice = dilution ~12 M titres mais financement de 44 M€.</td></tr>
+          <tr><td><strong>Valeur event-driven (Beta 1,73)</strong></td><td>Marché</td><td class="twrn">Modéré</td><td>73% plus volatile que le CAC 40. Chaque annonce (bonne ou mauvaise) amplifie. Le CE marking manqué = correction brutale possible.</td></tr>
+          <tr><td><strong>Concurrence SaMD dépistage poumon</strong></td><td>Marché</td><td class="twrn">Modéré</td><td>Optellum, Veracyte, solutions intégrées Siemens/GE. Median a l'avantage d'être le 1er à obtenir la 510(k) FDA CADe/CADx end-to-end — avance à défendre.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- AVIS PERSO -->
+  <div class="section">
+    <div class="section-title">Mon avis personnel</div>
+    <div class="pc">
+      <div class="pcscore">7,0<span style="font-size:22px;color:var(--sub);">/10</span></div>
+      <div class="pclabel">Dossier solide en inflexion — CE marking = prochain catalyseur majeur · tréso à surveiller</div>
+      <div class="pccols">
+        <div>
+          <div class="pcsub">Pour ✦</div>
+          <ul class="pros">
+            <li>FDA 510(k) en poche — premier SaMD IA dépistage poumon au monde homologué FDA end-to-end</li>
+            <li>CE marking IMMINENT ("prochainement") — ouverture 20 millions patients européens</li>
+            <li>Carnet iCRO record 79,8 M€ — plancher de CA stable qui finance le développement</li>
+            <li>Perte opérationnelle −28% en 2025 — trajectoire vers la rentabilité 2027 crédible</li>
+            <li>RSI 64,73 + MACD au passage zéro + cours au-dessus Fib 61,8% — structure technique haussière</li>
+            <li>Consensus 4/4 Achat Fort · objectif moyen +85% · long terme +140%</li>
+          </ul>
+        </div>
+        <div>
+          <div class="pcsub">Contre ▲</div>
+          <ul class="cons">
+            <li>Trésorerie 14 M€ = visibilité fin 2026 seulement (sans BSA ni levée)</li>
+            <li>eyonis® = encore 0 CA en 2025 — la transition services → SaaS prendra du temps</li>
+            <li>Valeur event-driven Beta 1,73 : chaque news amplifie dans les deux sens</li>
+            <li>Adoption systèmes de santé potentiellement lente (USA et Europe)</li>
+            <li>BSA dilutifs à 3,58 € — exercice probable si cours tient au-dessus</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+    <div class="conclu">
+      <h3>💬 Verdict — Le CE marking est le prochain déclencheur, à surveiller cette semaine</h3>
+      <p>Median Technologies est en inflexion stratégique majeure. La FDA est actée, le déploiement USA est lancé, le carnet iCRO est au plus haut. Il ne manque qu'une chose pour que le titre retrouve ses objectifs analystes (10–13 €) : le <span class="hlo">marquage CE</span> — attendu "prochainement" au T2 2026. Nous sommes le 19 mai. C'est potentiellement une annonce de cette semaine ou des prochains jours.</p>
+      <p>L'article Investir de ce week-end et la hausse de +5,97% de ce jour confirment que les investisseurs avisés positionnent en anticipation. Techniquement, le franchissement du <span class="hlo">Fib 61,8% (5,256 €)</span> et le passage imminent du MACD en positif constituent des signaux d'entrée classiques sur une valeur event-driven.</p>
+      <p>Le risque reste la trésorerie et l'adoption commerciale. Mais avec un carnet iCRO qui sécurise la structure de coûts et les BSA comme filet de sécurité, le risque de survie à court terme est limité. Prochain catalyseur : <span class="hlo">annonce CE marking</span> — potentiellement explosif sur le cours.</p>
+      <div class="levels">
+        <div class="level-pill res"><div class="lp-label">ATH Fib 100%</div><div class="lp-val">~7,77 €</div></div>
+        <div class="level-pill res"><div class="lp-label">Obj. consensus</div><div class="lp-val">10,17 €</div></div>
+        <div class="level-pill res"><div class="lp-label">Obj. LT (TP ICAP...)</div><div class="lp-val">~13,20 €</div></div>
+        <div class="level-pill now"><div class="lp-label">Cours 19/05 17h56</div><div class="lp-val">5,500 €</div></div>
+        <div class="level-pill sup"><div class="lp-label">Support Fib 61,8%</div><div class="lp-val">5,256 €</div></div>
+        <div class="level-pill sup"><div class="lp-label">Fib 50%</div><div class="lp-val">4,480 €</div></div>
+        <div class="level-pill cat"><div class="lp-label">CE marking IMMINENT</div><div class="lp-val">T2 2026 → prochainement</div></div>
+        <div class="level-pill cat"><div class="lp-label">Prochain CA</div><div class="lp-val">Calendrier fin H1 2026</div></div>
+        <div class="level-pill cat"><div class="lp-label">Rentabilité visée</div><div class="lp-val">2027</div></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p><strong style="color:var(--muted-text);">Sources vérifiées :</strong> FDA 510(k) clearance (9 fév. 2026, businesswire.com) · ISO 13485 (18 mars 2026, finanzwire.com) · FY2025 + Q1 2026 (22 avr. 2026, ir.mediantechnologies.com / Yahoo Finance) · Stifel Achat 6 € post-FDA (Zonebourse/BFM, 9 fév. 2026) · Consensus Investing.com (4 anal. Achat Fort) · Consensus Boursorama 5 anal. 10,17 € · Investing-lazy.com TP ICAP+Stifel+Portzamparc ~13,20 € · TD Cowen Health Care Conference (fév. 2026, Boursorama) · ECR Vienne (mars 2026) · Forum Boursorama (article Investir catalyst 19/05) · PRT hebdo RSI 64,73 · MACD −0,03 · Fermé 17:34:59.</p>
+    <p style="margin-top:8px;"><strong style="color:var(--muted-text);">Avertissement :</strong> Analyse personnelle à titre informatif uniquement. Pas un conseil en investissement. Tout investissement comporte un risque de perte en capital. NPC.</p>
+  </footer>
+
+</div>
+</body>
+</html>
